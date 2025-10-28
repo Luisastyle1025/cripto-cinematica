@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cryptograma Física - Móvil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Arial Rounded MT Bold', sans-serif;
+      background-color: #e0f7fa;
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+    }
+
+    h1 {
+      text-align: center;
+      color: #006064;
+    }
+
+    .nivel {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #004d40;
+      
+    }
+
+    .frase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 90vw;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .letra-box {
+      width: 42px;
+      height: 60px;
+      background-color: #ffffff;
+      border: 2px solid #006064;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .codigo {
+      font-size: 12px;
+      color: gray;
+    }
+
+    .letra {
+      font-size: 24px;
+      height: 28px;
+    }
+
+    .espacio {
+      width: 20px;
+    }
+
+    .teclado {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      max-width: 90vw;
+      margin-top: 15px;
+    }
+
+    .tecla {
+      padding: 10px;
+      font-size: 18px;
+      background-color: #4dd0e1;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tecla:disabled {
+      background-color: #b2ebf2;
+      color: #555;
+    }
+
+    .botones-secundarios {
+      margin-top: 10px;
+    }
+
+    .boton {
+      padding: 10px 15px;
+      font-size: 14px;
+      margin: 5px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .boton:disabled {
+      background-color: #ccc;
+    }
+
+    .mensaje {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #00796b;
+    }
+    .fondo{
+        background-image: url("IMAGENES/BA.png");
+        background-size: 90%;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    @media (max-width: 480px) {
+      .letra-box {
+        width: 35px;
+        height: 55px;
+      }
+
+      .tecla {
+        font-size: 16px;
+        padding: 8px;
+      }
+    }
+    .derecha{
+      width: 30px;
+      height: 30px;
+    }
+    .hacia{
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+</head>
+<body>
+ <h1>🔍 Física Codificada</h1>
+
+  <!-- Pantalla teórica -->
+  <div id="pantallaTeoria">
+    <div class="nivel" id="tituloTeoria"></div>
+    <div class="mensaje" id="contenidoTeoria"></div>
+    <button class="boton" onclick="iniciarNivel()">🎮 Empezar nivel</button>
+    
+  <a href="./index.html">
+    <button>
+      <img class="derecha" src="./IMAGENES/flecha-hacia-atras.png" alt="">
+    </button>
+  </a>
+
+  </div>
+
+  <!-- Pantalla del juego -->
+  <div style="display: none;" id="pantallaJuego">
+    
+    <div class="nivel" id="nivelActual">Nivel 1</div>
+    <div class="frase" id="frase"></div>
+
+    <div class="teclado" id="teclado"></div>
+
+    <div class="botones-secundarios">
+      <button class="boton" onclick="usarPista()" id="btnPista">🧠 Usar pista (3)</button>
+      <button class="boton" onclick="siguienteNivel()" id="btnSiguiente" disabled>➡ Siguiente</button>
+      
+      <a href="./index.html">
+        <button>
+          <img class="hacia" src="./IMAGENES/flecha-hacia-atras.png" alt="">
+        </button>
+      </a>
+    </div>
+
+    <div class="mensaje" id="mensaje"></div>
+  </div>
+
+  <script>
+    const niveles = [
+      {
+        frase: "LA VELOCIDAD",
+        teoria: "🔺....... es la relación entre la distancia recorrida y el tiempo empleado. Es una magnitud vectorial clave en el movimiento rectilíneo uniforme."
+      },
+      {
+        frase: "VELOCIDAD CONSTANTE",
+        teoria: "🧲 La velocidad del objeto es constante en magnitud y dirección."
+      },
+      {
+        frase: "MOVIMIENTO RECTILINEO UNIFORME",
+        teoria: "📏 El MRU es un tipo de movimiento donde un objeto se desplaza en línea recta con velocidad constante."
+      },
+      {
+        frase: "CAIDA LIBRE",
+        teoria: " 😎Un objeto que se deja caer desde una altura determinada y se mueve hacia abajo debido a la gravedad."
+      },
+      {
+        frase: "LANZAMIENTO VERTICAL",
+        teoria: " ✌️Un objeto que se lanza hacia arriba o hacia abajo con una velocidad inicial determinada."
+      },
+      {
+        frase: "TRAYECTORIA CIRCULAR",
+        teoria: " 😁El objeto se desplaza en una trayectoria circular."
+      },
+      {
+        frase: "ACELERACIÓN CENTRÍPETA",
+        teoria: " 🤷‍♂️El objeto experimenta una aceleración centrípeta, que es dirigida hacia el centro de la circunferencia."
+      },
+      {
+        frase: "ÁNGULO DE INCLINACION",
+        teoria: "🤯El objeto se lanza con un ángulo de inclinación respecto a la horizontal."
+      },
+      {
+        frase: "MOVIMIENTO PARABÓLICO",
+        teoria: " 🤔es un tipo de movimiento que se produce cuando un objeto se lanza con una velocidad inicial y un ángulo de inclinación respecto a la horizontal. La trayectoria del objeto es una parábola, que es una curva que se abre hacia abajo."
+      },
+      {
+        frase: "TRAYECTORIA RECTA",
+        teoria: "🤞El objeto se desplaza en una trayectoria recta."
+      },
+
+    ];
+
+    let nivel = 0;
+    let codificada = [];
+    let pistaRestante = 3;
+
+    const abecedario = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split('');
+    const fraseDiv = document.getElementById("frase");
+    const nivelDiv = document.getElementById("nivelActual");
+    const tecladoDiv = document.getElementById("teclado");
+    const mensaje = document.getElementById("mensaje");
+    const btnPista = document.getElementById("btnPista");
+    const btnSiguiente = document.getElementById("btnSiguiente");
+    const pantallaTeoria = document.getElementById("pantallaTeoria");
+    const pantallaJuego = document.getElementById("pantallaJuego");
+    const tituloTeoria = document.getElementById("tituloTeoria");
+    const contenidoTeoria = document.getElementById("contenidoTeoria");
+
+    function codificar(frase) {
+      const abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+      return [...frase.toUpperCase()].map(l => {
+        if (l === " ") return { letra: " ", num: 0, adivinada: false };
+        return {
+          letra: l,
+          num: abc.indexOf(l) + 1,
+          adivinada: false
+        };
+      });
+    }
+
+    function mostrarFrase() {
+      fraseDiv.innerHTML = "";
+      codificada.forEach((obj, i) => {
+        if (obj.letra === " ") {
+          const espacio = document.createElement("div");
+          espacio.className = "espacio";
+          fraseDiv.appendChild(espacio);
+        } else {
+          const box = document.createElement("div");
+          box.className = "letra-box";
+
+          const letraDiv = document.createElement("div");
+          letraDiv.className = "letra";
+          letraDiv.textContent = obj.adivinada ? obj.letra : "";
+
+          const codigoDiv = document.createElement("div");
+          codigoDiv.className = "codigo";
+          codigoDiv.textContent = obj.num;
+
+          box.appendChild(letraDiv);
+          box.appendChild(codigoDiv);
+          fraseDiv.appendChild(box);
+        }
+      });
+    }
+
+    function construirTeclado() {
+      tecladoDiv.innerHTML = "";
+      abecedario.forEach(letra => {
+        const btn = document.createElement("button");
+        btn.className = "tecla";
+        btn.textContent = letra;
+        btn.onclick = () => verificarLetra(letra, btn);
+        tecladoDiv.appendChild(btn);
+      });
+    }
+
+    function verificarLetra(letra, boton) {
+      let acierto = false;
+      codificada.forEach(obj => {
+        if (obj.letra === letra && !obj.adivinada) {
+          obj.adivinada = true;
+          acierto = true;
+        }
+      });
+
+      boton.disabled = true;
+      mostrarFrase();
+      if (acierto) verificarVictoria();
+    }
+
+    function verificarVictoria() {
+      if (codificada.every(c => c.letra === " " || c.adivinada)) {
+        mensaje.textContent = "✅ ¡Bien hecho!";
+        btnSiguiente.disabled = false;
+      }
+    }
+
+    function usarPista() {
+      if (pistaRestante <= 0) return;
+
+      for (let i = 0; i < codificada.length; i++) {
+        if (!codificada[i].adivinada && codificada[i].letra !== " ") {
+          const letra = codificada[i].letra;
+          codificada[i].adivinada = true;
+
+          // También desactivar el botón del teclado
+          const botones = tecladoDiv.querySelectorAll(".tecla");
+          botones.forEach(b => {
+            if (b.textContent === letra) b.disabled = true;
+          });
+
+          pistaRestante--;
+          btnPista.textContent = `🧠 Usar pista (${pistaRestante})`;
+          if (pistaRestante === 0) btnPista.disabled = true;
+          break;
+        }
+      }
+      mostrarFrase();
+      verificarVictoria();
+    }
+
+    function iniciarNivel() {
+      pantallaTeoria.style.display = "none";
+      pantallaJuego.style.display = "block";
+      mensaje.textContent = "";
+      nivelDiv.textContent = `Nivel ${nivel + 1}`;
+      codificada = codificar(niveles[nivel].frase);
+      mostrarFrase();
+      construirTeclado();
+      btnSiguiente.disabled = true;
+    }
+
+    function cargarPantallaTeoria() {
+      pantallaJuego.style.display = "none";
+      pantallaTeoria.style.display = "block";
+      tituloTeoria.textContent = `📘 Nivel ${nivel + 1}`;
+      contenidoTeoria.textContent = niveles[nivel].teoria;
+    }
+
+    function siguienteNivel() {
+      nivel++;
+      pistaRestante = 3;
+      btnPista.textContent = `🧠 Usar pista (${pistaRestante})`;
+      btnPista.disabled = false;
+
+      if (nivel < niveles.length) {
+        cargarPantallaTeoria();
+      } else {
+        mensaje.textContent = "🎉 ¡Juego completado!";
+        pantallaJuego.style.display = "none";
+        pantallaTeoria.style.display = "block";
+        tituloTeoria.textContent = "🏁 ¡Felicidades!";
+        contenidoTeoria.textContent = "Has completado todos los niveles de física. ¡Sigue aprendiendo!";
+      }
+    }
+
+    // Inicia mostrando teoría del primer nivel
+    cargarPantallaTeoria();
+  </script>
+</body>
+</html>

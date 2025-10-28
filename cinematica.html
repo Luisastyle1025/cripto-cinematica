@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contenidos</title>
+</head>
+<style>
+    .principal{
+        display: flex;
+        flex-direction: row;
+        margin: 5px;
+       }
+ body{
+            background-color: rgb(135, 247, 247);
+        }
+
+    .cerebro{
+        width: 150px;
+        height: 170px;
+    }
+    img{
+        width: 200px ;
+        margin: 10px;
+    }
+    .botones{
+        width: 10px;
+        border-radius: 5px;
+        background-color: rgb(245, 185, 240);
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        width: 50px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        padding-left: 5px;
+        padding-right: 5px;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size:15px ;
+        color: rgb(10, 74, 170);
+    }
+    .iz{
+        width: 40px;
+        height: 30px;
+        margin: 25PX;
+    }
+    .de{
+        width: 40px;
+        height: 30px;
+        margin: 25PX;
+    }
+    .bot{
+        flex-direction: column;
+    }
+    .formulas{
+        border-radius: 20px;
+        width: 200px;
+        height: 40PX;
+        margin: 10px;
+        margin-left: 30px;
+        background-color: rgb(238, 196, 156);
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 20PX;
+        border: none;
+
+    }
+    .cine{
+        border-radius: 20px;
+        margin: 25px;
+        background-color: rgb(55, 205, 224);
+        font-family: fantasy;
+        font-size: 18px;
+        padding: 10px;
+        border: rgb(34, 58, 9);
+    }
+    .tipo{
+        margin: 20px;
+        font-family: unset;
+    }
+    .cinema{
+        width:250px;
+        height: 90PX;
+        margin: 10px;
+    }
+    .coche{
+        width: 150px;
+        height: 120px;
+    }
+    .ventana{
+        width: 600px;
+        height: 300px;
+    }
+    .mcu{
+        width: 400px;
+    }
+    .mru{
+        width: 400px;
+    }
+    .mp{
+        width: 400px;
+    }
+    .mv{
+        width: 400px;
+    }
+    .form{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+    
+</style>
+<body>
+    <div class="principal">
+        <section class="uno">
+        <h3 class="tipo">TIPOS DE MOVIMIENTOS</h3>
+        <div class="bot">
+        <button class="botones 1" id="openDialog"> M R U</button>
+    <dialog class="ventana" id="myDialog" closedby="none">
+        <h2>MOVIMIENTO RECTILINEO UNIFORME</h2>
+        <P>(MRU) es un tipo de movimiento en el que un objeto se desplaza en una trayectoria recta con una velocidad constante. A continuación, se presentan algunos conceptos clave relacionados con el MRU:</p>
+            <p>Características del MRU</p>
+            <p>1. Velocidad constante: La velocidad del objeto es constante en magnitud y dirección.</p>
+            <p>2. Trayectoria recta: El objeto se desplaza en una trayectoria recta.</p>
+            <p>3. Aceleración cero: La aceleración del objeto es cero, ya que la velocidad es constante.</p>
+        <form method="dialog">
+            <button>cerrar</button>
+        </form>
+    </dialog>
+
+        <button class="botones 1" id="openMv"
+        >
+        M V
+    </button>
+    <dialog class="ventana" id="myMv">
+        <h2>MOVIMIENTO VERTICAL</h2>
+        <P>El movimiento vertical es un tipo de movimiento que se produce cuando un objeto se mueve en dirección vertical, es decir, hacia arriba o hacia abajo.</P>
+        <P>El movimiento vertical puede ser descrito utilizando las siguientes ecuaciones:</P>
+        <P>- Caída libre: Un objeto que se deja caer desde una altura determinada y se mueve hacia abajo debido a la gravedad.</P>
+        <P>- Lanzamiento vertical: Un objeto que se lanza hacia arriba o hacia abajo con una velocidad inicial determinada.</P>
+     <form method="dialog">
+         <button>cerrar</button>
+    </form>
+    </dialog> 
+  
+
+        <button class="botones 1" id="openMcu"> M C U </button>
+    <dialog class="ventana" id="myMcu">
+         <h2>MOVIMIENTO CIRCULAR UNIFORME</h2>
+        <P>El Movimiento Circular Uniforme (MCU) es un tipo de movimiento en el que un objeto se desplaza en una trayectoria circular con una velocidad constante en magnitud, pero con una dirección que cambia constantemente.</p> 
+        <p>Características del MCU</P>
+        <P>1. Trayectoria circular: El objeto se desplaza en una trayectoria circular.</P> 
+        <P>2. Velocidad constante en magnitud: La velocidad del objeto es constante en magnitud, pero no en dirección.</P>
+        <P>3. Aceleración centrípeta: El objeto experimenta una aceleración centrípeta, que es dirigida hacia el centro de la circunferencia.</P>
+     <form method="dialog">
+         <button>cerrar</button>
+    </form>
+    </dialog>
+
+
+        <button class="botones 1" id="openMp"
+        >
+        M P
+    </button>
+    <dialog class="ventana" id="myMp">
+         <h2>MOVIMIENTO PARABOLICO</h2>
+        <P>El movimiento parabólico es un tipo de movimiento que se produce cuando un objeto se lanza con una velocidad inicial y un ángulo de inclinación respecto a la horizontal. La trayectoria del objeto es una parábola, que es una curva que se abre hacia abajo.
+        Características del Movimiento Parabólico</P>
+        <P>1. Trayectoria parabólica: La trayectoria del objeto es una parábola</P>
+        <P>2. Velocidad inicial: El objeto se lanza con una velocidad inicial.</P>
+        <P>3. Aceleración de la gravedad: El objeto experimenta una aceleración de la gravedad hacia abajo.</P>
+     <form method="dialog">
+         <button>cerrar</button>
+    </form>
+    </dialog>
+
+
+        </div>
+        <img class="cerebro" src="./IMAGENES/cerebro fon.png" alt="">
+    </section>
+
+    <section class="dos">
+        <img src="./IMAGENES/cohete.png" alt="">
+        <img class="cinema" src="./IMAGENES/Captura de pantalla 2025-08-14 184824.png" alt="">
+
+        <button class="formulas" id="openFor"
+        >FORMULAS</button>
+    <dialog class="ventana" id="myFor">
+        <div class="form">
+         <img class="mcu" src="./IMAGENES/mcu.jpg" alt="">
+         <img class="mru" src="./IMAGENES/mru.jpg" alt="">
+         <img class="mp" src="./IMAGENES/mp.jpg" alt="">
+         <img class="mv" src="./IMAGENES/mv.jpg" alt="">
+        </div>
+         
+     <form method="dialog">
+         <button>cerrar</button>
+    </form>
+    </dialog>
+
+    </section>
+
+    <section class="tres">
+        <button class="cine" id="openIc"
+        >
+        IMPORTANCIA DE LA CINEMÁTICA
+    </button>
+    <dialog class="ventana" id="myIc">
+        <p>1. Física: La cinemática es fundamental en la física, ya que permite describir y analizar el movimiento de los objetos.</p>
+        <p>2. Ingeniería: La cinemática se utiliza en la ingeniería para diseñar y analizar sistemas mecánicos.</p>
+        <p>3. Astronomía: La cinemática se utiliza en la astronomía para estudiar el movimiento de los planetas, estrellas y galaxias.</p>
+        <p>4. Deportes: La cinemática se utiliza en el análisis del movimiento de los atletas y en la optimización de técnicas deportivas.</p>
+        <p>5. Simulaciones: La cinemática se utiliza en la creación de simulaciones de movimiento en áreas como la animación y los videojuegos.</p>
+        <form method="dialog">
+         <button>cerrar</button>
+    </form>
+    </dialog>
+
+     <img class="coche" src="./IMAGENES/cochecito.png" alt="">
+     <a href="./index.html">
+        <button">
+            <img class="iz" src="./IMAGENES/flecha-izquierda.png" alt=""> 
+        </button>
+     </a>
+    </section>
+
+    </div>
+      <script src="JavaScript.JS"></script>
+    
+</body>
+</html>
